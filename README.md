@@ -1,10 +1,3 @@
-# R5.A05 - Programmation Avancée
-
-## Projet de site de gestion sportive Bask'Ip, avec le framework Java Spring
-## Fait par TURMINE Ilyas
-
-**Remarque** : Après discussion du 28/09/2026 et suite à une de ma part erreur, le TP1 (tag hello-world) n'est pas présent sur ce repository, cependant, il est disponible dans ce repository : https://github.com/Vozow/R5A05-hello_world
-
 # R5A05 - Backend Bask'Ip
 
 Backend réalisé en Java Spring en reprenant le projet backend de R4.01 (qui était en php)
@@ -24,3 +17,9 @@ La sécurité est également géré, un utilisateur non authentifié n'a pas acc
 ## Projet Front :
 
 R5A05-PROJET-FRONTEND : https://github.com/Vozow/R5A05-PROJET-FRONTEND
+
+## Autres
+
+**Remarque** : Après discussion du 28/09/2026 et suite à une de ma part erreur, le TP1 (tag hello-world) n'est pas présent sur ce repository, cependant, il est disponible dans ce repository : https://github.com/Vozow/R5A05-hello_world
+
+*Fait par TURMINE Ilyas*
