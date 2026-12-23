@@ -4,6 +4,7 @@ import fr.ilyas.baskip.model.Comment;
 import fr.ilyas.baskip.service.CommentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,16 +34,19 @@ public class CommentController {
         return this.commentService.findByPlayerId(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Comment> addComment(@RequestBody Comment comment) {
         return new ResponseEntity<>(this.commentService.create(comment), HttpStatus.CREATED);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping
     public ResponseEntity<Comment> updateComment(@RequestBody Comment comment) {
         return new ResponseEntity<>(this.commentService.update(comment), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteComment(@PathVariable int id) {
         this.commentService.delete(id);

@@ -4,6 +4,7 @@ import fr.ilyas.baskip.model.MatchAssignment;
 import fr.ilyas.baskip.service.MatchAssignmentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,16 +44,19 @@ public class MatchAssignmentController {
         return new ResponseEntity<>(this.matchAssignmentService.findByPlayerIdAndMatchId(playerId, matchId), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<MatchAssignment> createMatchAssignment(@RequestBody MatchAssignment matchAssignment) {
         return new ResponseEntity<>(this.matchAssignmentService.create(matchAssignment), HttpStatus.CREATED);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping
     public ResponseEntity<MatchAssignment> updateMatchAssignment(@RequestBody MatchAssignment matchAssignment) {
         return new ResponseEntity<>(this.matchAssignmentService.update(matchAssignment), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMatchAssignment(@PathVariable int id) {
         this.matchAssignmentService.delete(id);

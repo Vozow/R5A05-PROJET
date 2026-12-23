@@ -6,6 +6,7 @@ import fr.ilyas.baskip.service.PlayerService;
 import fr.ilyas.baskip.service.PlayerStatisticsService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -42,16 +43,19 @@ public class PlayerController {
         return this.playerService.findByStatus(status);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Player> addPlayer(@RequestBody Player player) {
         return new ResponseEntity<>(this.playerService.create(player), HttpStatus.CREATED);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping
     public ResponseEntity<Player> updatePlayer(@RequestBody Player player) {
         return new ResponseEntity<>(this.playerService.update(player), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePlayer(@PathVariable int id) {
         this.playerService.delete(id);

@@ -4,6 +4,7 @@ import fr.ilyas.baskip.model.Match;
 import fr.ilyas.baskip.service.MatchService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -45,16 +46,19 @@ public class MatchController {
         return this.matchService.findAfter(LocalDateTime.ofEpochSecond(timestamp, 0, ZoneOffset.UTC));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Match> createMatch(@RequestBody Match match) {
         return new ResponseEntity<>(this.matchService.create(match), HttpStatus.CREATED);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping
     public ResponseEntity<Match> updateMatch(@RequestBody Match match) {
         return new ResponseEntity<>(this.matchService.update(match), HttpStatus.OK);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMatch(@PathVariable int id) {
         this.matchService.delete(id);
